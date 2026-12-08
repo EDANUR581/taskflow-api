@@ -1,12 +1,13 @@
-
 # TASKFLOW - Görev ve Proje Yönetim Sistemi API
 
 ## Proje Hakkında
-TASKFLOW, görevlerin oluşturulması, listelenmesi, güncellenmesi ve silinmesi için geliştirilmiş REST API projesidir.
 
-Proje, Node.js ve Express.js kullanılarak geliştirilmiştir.
+TASKFLOW, bir şirket içerisinde çalışanların görevlerini yönetebilmesi amacıyla geliştirilmiş REST API projesidir.
+
+Node.js ve Express.js kullanılarak geliştirilen sistem üzerinden görev oluşturma, listeleme, detay görüntüleme, güncelleme ve silme işlemleri gerçekleştirilebilir.
 
 ## Kullanılan Teknolojiler
+
 - Node.js
 - Express.js
 - JavaScript
@@ -14,34 +15,66 @@ Proje, Node.js ve Express.js kullanılarak geliştirilmiştir.
 
 ## Kurulum
 
-1. Projeyi bilgisayarınıza indirin.
+1. Projeyi GitHub üzerinden bilgisayarınıza indirin.
 2. Proje klasörünü terminalde açın.
 3. Gerekli paketleri yükleyin:
 
-   npm install
+```bash
+npm install
+```
 
 4. Sunucuyu başlatın:
 
-   node server.js
+```bash
+node server.js
+```
 
-Sunucu 3000 portunda çalışır.
+Sunucu `http://localhost:3000` adresinde çalışır.
 
 ## API Endpointleri
 
 | HTTP Method | Endpoint | Açıklama |
 |---|---|---|
-| GET | /tasks | Tüm görevleri listeler |
-| POST | /tasks | Yeni görev oluşturur |
-| GET | /tasks/:id | Görev detayını getirir |
-| PUT | /tasks/:id | Görevi günceller |
-| DELETE | /tasks/:id | Görevi siler |
+| GET | `/tasks` | Tüm görevleri listeler |
+| POST | `/tasks` | Yeni görev oluşturur |
+| GET | `/tasks/:id` | Görev detayını getirir |
+| PUT | `/tasks/:id` | Görevi günceller |
+| DELETE | `/tasks/:id` | Görevi siler |
+
+## Görev Bilgileri
+
+Her görev aşağıdaki alanlardan oluşur:
+
+- `id`: Görevin benzersiz numarası
+- `title`: Görev başlığı
+- `description`: Görev açıklaması
+- `assignee`: Görevden sorumlu kişi
+- `status`: Görev durumu
+- `priority`: Görev önceliği
+- `createdAt`: Oluşturulma tarihi
 
 ## Logger Middleware
-API'ye gelen istekler Logger Middleware aracılığıyla terminale kaydedilir.
 
-İstek tarihi, HTTP metodu ve istek adresi görüntülenir.
+Projede gelen HTTP isteklerini takip etmek amacıyla Logger Middleware kullanılmıştır.
+
+Her istekte tarih, HTTP metodu ve URL bilgisi terminal ekranına yazdırılır.
+
+## Veri Saklama
+
+Bu projenin mevcut sürümünde görev verileri JavaScript dizisi içerisinde bellekte tutulmaktadır. Kalıcı bir veritabanı bağlantısı bulunmamaktadır. Sunucu yeniden başlatıldığında veriler başlangıç durumuna döner.
 
 ## Test
-API testleri Postman kullanılarak gerçekleştirilmiştir.
 
-GET, POST, PUT ve DELETE işlemleri başarıyla test edilmiştir.
+API'nin CRUD işlemleri Postman kullanılarak test edilmiştir.
+
+Test ekran görüntüleri `Postman-Testleri` klasöründe bulunmaktadır.
+
+## GitHub
+
+Projenin kaynak kodlarına aşağıdaki bağlantıdan ulaşılabilir:
+
+https://github.com/EDANUR581/taskflow-api
+
+## Sonuç
+
+TASKFLOW projesi kapsamında Node.js ve Express.js kullanılarak temel REST API geliştirme süreçleri uygulanmıştır. CRUD işlemleri, routing yapısı ve middleware kullanımı gerçekleştirilerek çalışan bir görev yönetim API'si hazırlanmıştır.
