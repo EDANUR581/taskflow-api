@@ -52,4 +52,30 @@ API, `http://localhost:3000` adresinde çalışmaktadır.
 
 Projede API'ye gelen HTTP isteklerini takip etmek amacıyla Logger Middleware geliştirilmiştir.
 
-Bu middleware her istekte tarih, HTTP metodu ve URL
+Bu middleware her istekte tarih, HTTP metodu ve URL terminal ekranına yazdırmaktadır.
+
+### 7. Veri Saklama
+
+Projenin mevcut sürümünde görev verileri JavaScript dizisi içerisinde bellekte tutulmaktadır. Kalıcı bir veritabanı bağlantısı bulunmamaktadır.
+
+Sunucu yeniden başlatıldığında görev verileri başlangıç durumuna dönmektedir.
+
+### 8. Test Süreci
+
+API'nin temel CRUD işlemleri Postman üzerinden test edilmiştir.
+
+GET: Görev listeleme ve detay görüntüleme
+
+POST: Yeni görev oluşturma
+
+PUT: Görev güncelleme
+
+DELETE: Görev silme
+
+Test işlemlerine ait ekran görüntüleri Postman-Testleri klasöründe bulunmaktadır.
+
+### 9. Sonuç
+
+TASKFLOW projesi kapsamında Node.js ve Express.js kullanılarak temel REST API geliştirme süreçleri uygulanmıştır.
+
+CRUD işlemleri, routing yapısı ve middleware kullanımı gerçekleştirilerek çalışan bir görev yönetim API'si hazırlanmıştır.
